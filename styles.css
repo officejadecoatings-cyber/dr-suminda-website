@@ -983,7 +983,8 @@ button {
 }
 
 .why-card:hover .why-card-icon {
-  background: var(--color-purple-deep);
+  background: var(--color-navy);
+  border-color: var(--color-navy);
   color: var(--color-white);
 }
 
@@ -992,6 +993,7 @@ button {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
+  white-space: nowrap;
 }
 
 .why-phone-link:hover {
