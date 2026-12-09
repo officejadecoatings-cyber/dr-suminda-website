@@ -597,6 +597,7 @@ button {
 
 .who-portrait {
   width: 100%;
+  height: auto;
   max-width: 440px;
   aspect-ratio: 4 / 4.3;
   object-fit: cover;
@@ -874,6 +875,7 @@ button {
 
 .about-lower-portrait {
   width: 100%;
+  height: auto;
   max-width: 390px;
   margin-left: auto;
   aspect-ratio: 4 / 4.8;
