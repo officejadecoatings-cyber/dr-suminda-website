@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `*Service / Concern:* ${service}`,
         `*Preferred Hospital:* ${hospital}`,
       ];
-      if (notes) lines.push(`*Preferred Day (After 4.00 pm) / Notes:* ${notes}`);
+      if (notes) lines.push(`*Preferred Day / Notes:* ${notes}`);
 
       sendToWhatsApp(lines);
       closeModal();
