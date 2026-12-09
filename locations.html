@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locations & Hospitals | Dr Suminda Premarathna</title>
+  <meta name="description" content="Interactive Colombo hospital map showing Durdans, Nawaloka, Joseph Fraser Ninewells, Asiri Medical, Asiri Central, Ninewells, Kings Hospital, and Castle Street Hospital for Women." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261209j" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Dr Suminda Premarathna Home">
+        <img
+          src="assests/Logo.jpg"
+          alt="Dr Suminda Premarathna Logo"
+          class="brand-logo"
+        />
+        <div class="brand-text">
+          <span class="brand-name">Dr Suminda Premarathna</span>
+          <span class="brand-creds">MBBS, MD (Colombo), MRCOG (UK)</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li class="nav-item has-dropdown">
+            <a href="services.html" class="nav-link">
+              Services <svg class="nav-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="obstetrics.html">Obstetrics &amp; Pregnancy Care</a></li>
+              <li class="has-submenu">
+                <a href="gynaecology.html" class="submenu-trigger">
+                  Gynaecology <svg class="submenu-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" /></svg>
+                </a>
+                <ul class="submenu">
+                  <li><a href="gynaecology.html">General Gynaecology</a></li>
+                  <li><a href="laparoscopic-surgery.html">Advanced Laparoscopic Surgery</a></li>
+                  <li><a href="pelvic-prolapse-surgery.html">Pelvic Organ Prolapse Surgery</a></li>
+                  <li><a href="colposcopy.html">Colposcopy</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="conditions.html" class="nav-link">Conditions We Treat</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">Meet Dr Suminda</a>
+          </li>
+          <li class="nav-item">
+            <a href="locations.html" class="nav-link active">Locations</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-ctas">
+        <button type="button" class="btn btn-primary" data-open-booking>
+          Book an Appointment
+        </button>
+        <button
+          type="button"
+          class="mobile-toggle"
+          id="mobileToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-nav-list">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="obstetrics.html" class="sub-item">Obstetrics &amp; Pregnancy Care</a></li>
+        <li><a href="gynaecology.html" class="sub-item">Gynaecology</a></li>
+        <li><a href="gynaecology.html" class="sub-item-nested">General Gynaecology</a></li>
+        <li><a href="laparoscopic-surgery.html" class="sub-item-nested">Advanced Laparoscopic Surgery</a></li>
+        <li><a href="pelvic-prolapse-surgery.html" class="sub-item-nested">Pelvic Organ Prolapse Surgery</a></li>
+        <li><a href="colposcopy.html" class="sub-item-nested">Colposcopy</a></li>
+        <li><a href="conditions.html">Conditions We Treat</a></li>
+        <li><a href="about.html">Meet Dr Suminda</a></li>
+        <li><a href="locations.html" class="active">Locations</a></li>
+      </ul>
+      <div class="mobile-ctas">
+        <button type="button" class="btn btn-primary" data-open-booking>Book an Appointment</button>
+        <a href="https://wa.me/94716686020?text=Hello%20Ms%20Harshi%20Francis%2C%20I%20would%20like%20to%20inquire%20about%20an%20appointment%20with%20Dr%20Suminda%20Premarathna." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          WhatsApp Ms Harshi Francis (071 668 6020)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span aria-current="page">Locations &amp; Hospitals</span>
+        </nav>
+        <h1 class="page-title">Colombo Hospitals &amp; Consultation Hours</h1>
+        <p class="page-subtitle">
+          Providing government and private obstetrics and gynaecology care in Colombo and across Sri Lanka since 2011. Private consultations: <strong>After 4.00 pm</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-block" id="hospital-map-section">
+      <div class="container">
+        <div class="map-header-bar">
+          <div>
+            <h2 class="section-heading" style="margin-bottom:4px;">Colombo Hospital Locations Map</h2>
+            <p style="margin:0; font-size:0.93rem; color:var(--color-text-muted);">
+              Click any hospital pin or card below to view its exact location across Colombo or open directions in Google Maps.
+            </p>
+          </div>
+          <div class="map-filter-pills" role="group" aria-label="Filter hospital map">
+            <button type="button" class="map-filter-btn active" data-map-filter="all">All Hospitals (8)</button>
+            <button type="button" class="map-filter-btn" data-map-filter="private">Private Hospitals (7)</button>
+            <button type="button" class="map-filter-btn" data-map-filter="govt">Castle Street (1)</button>
+            <button type="button" class="map-filter-btn" id="resetMapViewBtn">Reset View</button>
+          </div>
+        </div>
+
+        <div class="locations-map-grid">
+          <div class="map-frame-wrap">
+            <div id="colomboHospitalMap" aria-label="Interactive map of Colombo hospitals where Dr Suminda Premarathna practises"></div>
+            <div class="map-fallback-layer" id="mapFallbackCanvas">
+              <svg viewBox="0 0 800 540" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,0 L120,0 Q95,180 75,350 Q65,450 52,540 L0,540 Z" fill="#dbeafe" opacity="0.7" />
+                <path d="M235,95 Q285,110 295,148 Q265,165 210,145 Q195,115 235,95 Z" fill="#dbeafe" opacity="0.85" />
+                <line x1="88" y1="0" x2="72" y2="540" stroke="#cbd5e1" stroke-width="3.5" />
+                <line x1="75" y1="270" x2="780" y2="215" stroke="#cbd5e1" stroke-width="2.5" />
+                <line x1="250" y1="0" x2="545" y2="540" stroke="#cbd5e1" stroke-width="3" />
+                <line x1="590" y1="0" x2="625" y2="540" stroke="#cbd5e1" stroke-width="3" />
+                <line x1="290" y1="425" x2="720" y2="415" stroke="#e2e8f0" stroke-width="2.5" />
+                <text x="14" y="295" fill="#64748b" font-size="11" font-weight="600" transform="rotate(-86 14 295)">INDIAN OCEAN COASTLINE</text>
+                <text x="195" y="132" fill="#475569" font-size="11" font-weight="600">Colombo 02</text>
+                <text x="115" y="340" fill="#475569" font-size="11" font-weight="600">Colombo 03</text>
+                <text x="410" y="95" fill="#475569" font-size="11" font-weight="600">Colombo 10</text>
+                <text x="640" y="205" fill="#475569" font-size="11" font-weight="600">Colombo 08</text>
+                <text x="455" y="478" fill="#475569" font-size="11" font-weight="600">Colombo 05</text>
+              </svg>
+            <button type="button" class="fallback-pin-btn" data-loc-id="1" data-loc-type="private" style="left:78.84%; top:79.67%;" aria-label="1. Ninewells Hospital (Pvt) Ltd.">
+              <span class="fallback-pin-dot">1</span>
+              <span class="fallback-pin-tag" style="position:relative; top:14px;">Ninewells</span>
+            </button>
+            <button type="button" class="fallback-pin-btn" data-loc-id="2" data-loc-type="private" style="left:40.67%; top:79.09%;" aria-label="2. Joseph Fraser Ninewells">
+              <span class="fallback-pin-dot">2</span>
+              <span class="fallback-pin-tag">Joseph Fraser</span>
+            </button>
+            <button type="button" class="fallback-pin-btn" data-loc-id="3" data-loc-type="private" style="left:14.53%; top:62.19%;" aria-label="3. Durdans Hospital">
+              <span class="fallback-pin-dot">3</span>
+              <span class="fallback-pin-tag">Durdans</span>
+            </button>
+            <button type="button" class="fallback-pin-btn" data-loc-id="4" data-loc-type="private" style="left:15.50%; top:16.52%;" aria-label="4. Nawaloka Hospital">
+              <span class="fallback-pin-dot">4</span>
+              <span class="fallback-pin-tag">Nawaloka</span>
+            </button>
+            <button type="button" class="fallback-pin-btn" data-loc-id="5" data-loc-type="private" style="left:60.93%; top:84.27%;" aria-label="5. Asiri Medical Hospital">
+              <span class="fallback-pin-dot">5</span>
+              <span class="fallback-pin-tag">Asiri Medical</span>
+            </button>
+            <button type="button" class="fallback-pin-btn" data-loc-id="6" data-loc-type="private" style="left:41.83%; top:16.21%;" aria-label="6. Asiri Central Hospital">
+              <span class="fallback-pin-dot">6</span>
+              <span class="fallback-pin-tag">Asiri Central</span>
+            </button>
+            <button type="button" class="fallback-pin-btn" data-loc-id="7" data-loc-type="private" style="left:72.00%; top:79.82%;" aria-label="7. Kings Hospital Colombo">
+              <span class="fallback-pin-dot">7</span>
+              <span class="fallback-pin-tag" style="position:relative; top:-18px; left:-4px;">Kings Hospital</span>
+            </button>
+            <button type="button" class="fallback-pin-btn is-govt" data-loc-id="8" data-loc-type="govt" style="left:83.92%; top:40.86%;" aria-label="8. Castle Street Hospital for Women">
+              <span class="fallback-pin-dot">8</span>
+              <span class="fallback-pin-tag">Castle Street</span>
+            </button>
+              <div class="fallback-popup-banner" id="fallbackPopupBanner" hidden></div>
+            </div>
+            <div class="map-legend-chip" aria-hidden="true">
+              <span class="legend-dot private"><i></i>Private Hospitals (After 4.00 pm)</span>
+              <span class="legend-dot govt"><i></i>Castle Street (Govt.)</span>
+            </div>
+          </div>
+
+          <div class="map-locator-panel" id="hospitalLocatorList" aria-label="Hospital locations directory">
+            <div class="locator-item" role="button" tabindex="0" data-loc-id="1" data-loc-type="private" aria-label="Show Ninewells Hospital (Pvt) Ltd. on map">
+              <span class="locator-pin">1</span>
+              <div class="locator-meta">
+                <h3>Ninewells Hospital (Pvt) Ltd.</h3>
+                <p class="locator-sub">Colombo 05 &bull; Private Hospital • After 4.00 pm</p>
+                <div class="locator-links">
+                  <a href="https://www.google.com/maps/search/?api=1&query=6.895130876984325,79.88247726109344" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps &rarr;</a>
+                  <button type="button" class="btn btn-outline-navy" style="padding:4px 10px; font-size:0.75rem;" data-open-booking data-hospital="Ninewells Hospital" onclick="event.stopPropagation()">Book</button>
+                </div>
+              </div>
+            </div>
+            <div class="locator-item" role="button" tabindex="0" data-loc-id="2" data-loc-type="private" aria-label="Show Joseph Fraser Ninewells on map">
+              <span class="locator-pin">2</span>
+              <div class="locator-meta">
+                <h3>Joseph Fraser Ninewells</h3>
+                <p class="locator-sub">Colombo 05 &bull; Private Hospital • After 4.00 pm</p>
+                <div class="locator-links">
+                  <a href="https://www.google.com/maps/search/?api=1&query=6.89536353995679,79.86530274149482" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps &rarr;</a>
+                  <button type="button" class="btn btn-outline-navy" style="padding:4px 10px; font-size:0.75rem;" data-open-booking data-hospital="Joseph Fraser Memorial Hospital" onclick="event.stopPropagation()">Book</button>
+                </div>
+              </div>
+            </div>
+            <div class="locator-item" role="button" tabindex="0" data-loc-id="3" data-loc-type="private" aria-label="Show Durdans Hospital on map">
+              <span class="locator-pin">3</span>
+              <div class="locator-meta">
+                <h3>Durdans Hospital</h3>
+                <p class="locator-sub">Colombo 03 &bull; Private Hospital • After 4.00 pm</p>
+                <div class="locator-links">
+                  <a href="https://www.google.com/maps/search/?api=1&query=6.90212303175658,79.85353756692692" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps &rarr;</a>
+                  <button type="button" class="btn btn-outline-navy" style="padding:4px 10px; font-size:0.75rem;" data-open-booking data-hospital="Durdans Hospital, Colombo" onclick="event.stopPropagation()">Book</button>
+                </div>
+              </div>
+            </div>
+            <div class="locator-item" role="button" tabindex="0" data-loc-id="4" data-loc-type="private" aria-label="Show Nawaloka Hospital on map">
+              <span class="locator-pin">4</span>
+              <div class="locator-meta">
+                <h3>Nawaloka Hospital</h3>
+                <p class="locator-sub">Colombo 02 &bull; Private Hospital • After 4.00 pm</p>
+                <div class="locator-links">
+                  <a href="https://www.google.com/maps/search/?api=1&query=6.920391103675888,79.85397530963743" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps &rarr;</a>
+                  <button type="button" class="btn btn-outline-navy" style="padding:4px 10px; font-size:0.75rem;" data-open-booking data-hospital="Nawaloka Hospital" onclick="event.stopPropagation()">Book</button>
+                </div>
+              </div>
+            </div>
+            <div class="locator-item" role="button" tabindex="0" data-loc-id="5" data-loc-type="private" aria-label="Show Asiri Medical Hospital on map">
+              <span class="locator-pin">5</span>
+              <div class="locator-meta">
+                <h3>Asiri Medical Hospital</h3>
+                <p class="locator-sub">Colombo 05 &bull; Private Hospital • After 4.00 pm</p>
+                <div class="locator-links">
+                  <a href="https://www.google.com/maps/search/?api=1&query=6.893292868771163,79.87441655245122" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps &rarr;</a>
+                  <button type="button" class="btn btn-outline-navy" style="padding:4px 10px; font-size:0.75rem;" data-open-booking data-hospital="Asiri Medical Hospital" onclick="event.stopPropagation()">Book</button>
+                </div>
+              </div>
+            </div>
+            <div class="locator-item" role="button" tabindex="0" data-loc-id="6" data-loc-type="private" aria-label="Show Asiri Central Hospital on map">
+              <span class="locator-pin">6</span>
+              <div class="locator-meta">
+                <h3>Asiri Central Hospital</h3>
+                <p class="locator-sub">Colombo 10 &bull; Private Hospital • After 4.00 pm</p>
+                <div class="locator-links">
+                  <a href="https://www.google.com/maps/search/?api=1&query=6.920515763027895,79.86582309004346" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps &rarr;</a>
+                  <button type="button" class="btn btn-outline-navy" style="padding:4px 10px; font-size:0.75rem;" data-open-booking data-hospital="Asiri Central Hospital" onclick="event.stopPropagation()">Book</button>
+                </div>
+              </div>
+            </div>
+            <div class="locator-item" role="button" tabindex="0" data-loc-id="7" data-loc-type="private" aria-label="Show Kings Hospital Colombo on map">
+              <span class="locator-pin">7</span>
+              <div class="locator-meta">
+                <h3>Kings Hospital Colombo</h3>
+                <p class="locator-sub">Colombo 05 &bull; Private Hospital • After 4.00 pm</p>
+                <div class="locator-links">
+                  <a href="https://www.google.com/maps/search/?api=1&query=6.89507229515916,79.87940009680102" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps &rarr;</a>
+                  <button type="button" class="btn btn-outline-navy" style="padding:4px 10px; font-size:0.75rem;" data-open-booking data-hospital="Kings Hospital" onclick="event.stopPropagation()">Book</button>
+                </div>
+              </div>
+            </div>
+            <div class="locator-item" role="button" tabindex="0" data-loc-id="8" data-loc-type="govt" aria-label="Show Castle Street Hospital for Women on map">
+              <span class="locator-pin govt">8</span>
+              <div class="locator-meta">
+                <h3>Castle Street Hospital for Women</h3>
+                <p class="locator-sub">Colombo 08 • Wards 7 & 8 &bull; Ministry of Health • Government Practice</p>
+                <div class="locator-links">
+                  <a href="https://www.google.com/maps/search/?api=1&query=6.910655470841017,79.88476619121158" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps &rarr;</a>
+                  <button type="button" class="btn btn-outline-navy" style="padding:4px 10px; font-size:0.75rem;" data-open-booking data-hospital="Any Preferred Colombo Hospital" onclick="event.stopPropagation()">Book</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <h2 class="section-heading">Private Practice Hospitals in Colombo</h2>
+        <p style="margin-bottom:22px;">
+          Appointments, emergency consultations, and surgical admissions at all seven private hospitals below are coordinated smoothly by <strong>Ms Harshi Francis on 071 668 6020</strong> (WhatsApp or call).
+        </p>
+        <div class="hospital-grid">
+          <div class="hospital-card">
+            <div>
+              <h3>Durdans Hospital, Colombo</h3>
+              <p style="font-weight:600; color:var(--color-purple-mid); margin-bottom:6px;">Colombo 03 &bull; Hours: After 4.00 pm</p>
+              <p>Private consultations (after 4.00 pm), antenatal care &amp; surgical procedures.</p>
+            </div>
+            <div class="hospital-card-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=6.90212303175658,79.85353756692692" target="_blank" rel="noopener noreferrer" class="gmaps-inline-link">Open in Google Maps &rarr;</a>
+              <button type="button" class="btn btn-outline-navy" data-open-booking data-hospital="Durdans Hospital, Colombo" style="width:100%; font-size:0.84rem;">
+                Book at Durdans Hospital
+              </button>
+            </div>
+          </div>
+          <div class="hospital-card">
+            <div>
+              <h3>Nawaloka Hospital</h3>
+              <p style="font-weight:600; color:var(--color-purple-mid); margin-bottom:6px;">Colombo 02 &bull; Hours: After 4.00 pm</p>
+              <p>Private obstetric &amp; gynaecology clinics, imaging &amp; inpatient surgical care.</p>
+            </div>
+            <div class="hospital-card-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=6.920391103675888,79.85397530963743" target="_blank" rel="noopener noreferrer" class="gmaps-inline-link">Open in Google Maps &rarr;</a>
+              <button type="button" class="btn btn-outline-navy" data-open-booking data-hospital="Nawaloka Hospital" style="width:100%; font-size:0.84rem;">
+                Book at Nawaloka Hospital
+              </button>
+            </div>
+          </div>
+          <div class="hospital-card">
+            <div>
+              <h3>Joseph Fraser Memorial Hospital</h3>
+              <p style="font-weight:600; color:var(--color-purple-mid); margin-bottom:6px;">Colombo 05 &bull; Hours: After 4.00 pm</p>
+              <p>Specialist maternity, obstetric deliveries &amp; women’s gynaecological care.</p>
+            </div>
+            <div class="hospital-card-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=6.89536353995679,79.86530274149482" target="_blank" rel="noopener noreferrer" class="gmaps-inline-link">Open in Google Maps &rarr;</a>
+              <button type="button" class="btn btn-outline-navy" data-open-booking data-hospital="Joseph Fraser Memorial Hospital" style="width:100%; font-size:0.84rem;">
+                Book at Joseph Fraser Memorial Hospital
+              </button>
+            </div>
+          </div>
+          <div class="hospital-card">
+            <div>
+              <h3>Asiri Medical Hospital</h3>
+              <p style="font-weight:600; color:var(--color-purple-mid); margin-bottom:6px;">Colombo 05 &bull; Hours: After 4.00 pm</p>
+              <p>Private consultations, diagnostics &amp; laparoscopic surgical care.</p>
+            </div>
+            <div class="hospital-card-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=6.893292868771163,79.87441655245122" target="_blank" rel="noopener noreferrer" class="gmaps-inline-link">Open in Google Maps &rarr;</a>
+              <button type="button" class="btn btn-outline-navy" data-open-booking data-hospital="Asiri Medical Hospital" style="width:100%; font-size:0.84rem;">
+                Book at Asiri Medical Hospital
+              </button>
+            </div>
+          </div>
+          <div class="hospital-card">
+            <div>
+              <h3>Asiri Central Hospital</h3>
+              <p style="font-weight:600; color:var(--color-purple-mid); margin-bottom:6px;">Colombo 10 &bull; Hours: After 4.00 pm</p>
+              <p>Specialist gynaecology consultations, advanced surgery &amp; emergency support.</p>
+            </div>
+            <div class="hospital-card-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=6.920515763027895,79.86582309004346" target="_blank" rel="noopener noreferrer" class="gmaps-inline-link">Open in Google Maps &rarr;</a>
+              <button type="button" class="btn btn-outline-navy" data-open-booking data-hospital="Asiri Central Hospital" style="width:100%; font-size:0.84rem;">
+                Book at Asiri Central Hospital
+              </button>
+            </div>
+          </div>
+          <div class="hospital-card">
+            <div>
+              <h3>Ninewells Hospital</h3>
+              <p style="font-weight:600; color:var(--color-purple-mid); margin-bottom:6px;">Colombo 05 &bull; Hours: After 4.00 pm</p>
+              <p>Dedicated women’s &amp; maternity care, antenatal follow-up &amp; gynaecological surgery.</p>
+            </div>
+            <div class="hospital-card-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=6.895130876984325,79.88247726109344" target="_blank" rel="noopener noreferrer" class="gmaps-inline-link">Open in Google Maps &rarr;</a>
+              <button type="button" class="btn btn-outline-navy" data-open-booking data-hospital="Ninewells Hospital" style="width:100%; font-size:0.84rem;">
+                Book at Ninewells Hospital
+              </button>
+            </div>
+          </div>
+          <div class="hospital-card">
+            <div>
+              <h3>Kings Hospital</h3>
+              <p style="font-weight:600; color:var(--color-purple-mid); margin-bottom:6px;">Colombo 05 &bull; Hours: After 4.00 pm</p>
+              <p>Private obstetric &amp; gynaecology consultations and inpatient surgical services.</p>
+            </div>
+            <div class="hospital-card-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=6.89507229515916,79.87940009680102" target="_blank" rel="noopener noreferrer" class="gmaps-inline-link">Open in Google Maps &rarr;</a>
+              <button type="button" class="btn btn-outline-navy" data-open-booking data-hospital="Kings Hospital" style="width:100%; font-size:0.84rem;">
+                Book at Kings Hospital
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="two-col-cards">
+          <div class="info-card white-card">
+            <h3>Government Practice — Castle Street Hospital for Women</h3>
+            <p style="margin-bottom:8px;"><strong>Wards 7 and 8 &bull; Colombo 8 (Ministry of Health)</strong></p>
+            <p>Attached to the Ministry of Health, Dr Suminda Premarathna currently looks after Wards 7 and 8 at Castle Street Hospital for Women in Colombo 8, while teaching University of Colombo undergraduates and training postgraduate O&amp;G trainees.</p>
+            <p style="margin:14px 0 0;">
+              <a href="https://www.google.com/maps/search/?api=1&query=6.910655470841017,79.88476619121158" target="_blank" rel="noopener noreferrer" class="gmaps-inline-link">Open Castle Street Hospital in Google Maps &rarr;</a>
+            </p>
+          </div>
+          <div class="info-card">
+            <h3>Consultant Service Across Sri Lanka (Since 2011)</h3>
+            <p style="margin-bottom:10px;">Earlier consultant appointments across Sri Lanka include:</p>
+            <ul class="bullet-grid one-col">
+              <li>District General Hospital Monaragala</li>
+              <li>Ashwara Memorial Hospital Kalmunai</li>
+              <li>Provincial General Hospital Badulla</li>
+              <li>Base Hospital Tangalle &amp; Base Hospital Homagama</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo-badge">
+            <img src="assests/Logo.jpg" alt="Dr Suminda Premarathna Logo" />
+          </div>
+          <p class="footer-desc">
+            <strong>Dr Suminda Premarathna, MBBS, MD, MRCOG</strong><br />
+            Sri Lankan and UK-trained Specialist Obstetrician &amp; Gynaecologist providing government and private care in Colombo, Sri Lanka since 2011.
+          </p>
+          <button type="button" class="btn btn-outline-light" data-open-booking>
+            Book an Appointment
+          </button>
+        </div>
+
+        <div class="footer-col">
+          <h3>Hours &amp; Practice Hospitals</h3>
+          <ul class="hours-list">
+            <li>
+              <span class="hours-label">Private Consultations</span>
+              <span class="hours-value">After 4.00 pm</span>
+            </li>
+            <li>
+              <span class="hours-label">Government Practice</span>
+              <span class="hours-value">Castle Street Hospital for Women <span class="nowrap">(Wards 7 &amp; 8)</span></span>
+            </li>
+            <li>
+              <span class="hours-label">Private Hospitals</span>
+              <span class="hours-value">Durdans, Nawaloka, Joseph Fraser, Asiri Medical, Asiri Central, Ninewells, Kings</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact via WhatsApp</h3>
+          <div class="footer-contact-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true" style="flex-shrink:0; margin-top:2px;">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.141-.203-1.219-1.625-1.219-3.094s.766-2.188 1.047-2.484c.281-.297.609-.375.813-.375s.406.016.578.016c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.531-.156.141-.313.297-.141.609.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+            </svg>
+            <div>
+              <div><strong>Ms Harshi Francis (Secretary)</strong></div>
+              <a href="https://wa.me/94716686020?text=Hello%20Ms%20Harshi%20Francis%2C%20I%20would%20like%20to%20inquire%20about%20an%20appointment%20with%20Dr%20Suminda%20Premarathna." target="_blank" rel="noopener noreferrer">WhatsApp: 071 668 6020</a>
+            </div>
+          </div>
+
+          <div class="footer-contact-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9B7BEA" stroke-width="2" aria-hidden="true" style="flex-shrink:0; margin-top:2px;">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+            </svg>
+            <div>
+              <a href="tel:+94716686020">Call 071 668 6020</a>
+              <div style="font-size:0.82rem; color:rgba(255,255,255,0.68);">Emergencies, appointments &amp; surgeries</div>
+            </div>
+          </div>
+
+          <a href="https://wa.me/94716686020?text=Hello%20Ms%20Harshi%20Francis%2C%20I%20would%20like%20to%20inquire%20about%20an%20appointment%20with%20Dr%20Suminda%20Premarathna." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="margin-top: 6px;">
+            Start WhatsApp Chat
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2027 Dr Suminda Premarathna, MBBS, MD, MRCOG &bull; Colombo, Sri Lanka</span>
+        <nav class="footer-quick-links" aria-label="Footer Quick Links">
+          <a href="services.html">Services</a>
+          <span aria-hidden="true">&bull;</span>
+          <a href="conditions.html">Conditions We Treat</a>
+          <span aria-hidden="true">&bull;</span>
+          <a href="locations.html">Locations</a>
+          <span aria-hidden="true">&bull;</span>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <a
+    href="https://wa.me/94716686020?text=Hello%20Ms%20Harshi%20Francis%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr%20Suminda%20Premarathna."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    aria-label="Chat on WhatsApp with Ms Harshi Francis on 071 668 6020"
+  >
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.141-.203-1.219-1.625-1.219-3.094s.766-2.188 1.047-2.484c.281-.297.609-.375.813-.375s.406.016.578.016c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.531-.156.141-.313.297-.141.609.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+    <span>WhatsApp 071 668 6020</span>
+  </a>
+
+  <div class="modal-backdrop" id="appointmentModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close appointment dialog">&times;</button>
+      <h2 id="modalTitle">Book an Appointment via WhatsApp</h2>
+      <p class="modal-sub">
+        Your request is sent directly via WhatsApp to <strong>Ms Harshi Francis (071 668 6020)</strong>. Consultation hours: <strong>After 4.00 pm</strong>.
+      </p>
+
+      <form id="whatsappBookingForm">
+        <div class="form-group">
+          <label for="patientName">Your Name</label>
+          <input type="text" id="patientName" required placeholder="e.g. Dilani Perera" />
+        </div>
+
+        <div class="form-group">
+          <label for="patientPhone">Contact Phone / WhatsApp Number</label>
+          <input type="tel" id="patientPhone" required placeholder="e.g. 077 123 4567" />
+        </div>
+
+        <div class="form-group">
+          <label for="patientService">Service / Reason for Consultation</label>
+          <select id="patientService">
+            <option value="Obstetrics & Pregnancy Care">Obstetrics &amp; Pregnancy Care</option>
+            <option value="General Gynaecology">General Gynaecology</option>
+            <option value="Advanced Laparoscopic Surgery (Level 5)">Advanced Laparoscopic Surgery (Level 5)</option>
+            <option value="Pelvic Organ Prolapse Surgery">Pelvic Organ Prolapse Surgery</option>
+            <option value="Colposcopy">Colposcopy</option>
+            <option value="Fibroids / Endometriosis / Adenomyosis">Fibroids / Endometriosis / Adenomyosis</option>
+            <option value="Emergency Appointment">Emergency Appointment</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="patientHospital">Preferred Private Hospital (Colombo)</label>
+          <select id="patientHospital">
+            <option value="Any Preferred Colombo Hospital">Any Preferred Colombo Hospital</option>
+            <option value="Durdans Hospital, Colombo">Durdans Hospital, Colombo</option>
+            <option value="Nawaloka Hospital">Nawaloka Hospital</option>
+            <option value="Joseph Fraser Memorial Hospital">Joseph Fraser Memorial Hospital</option>
+            <option value="Asiri Medical Hospital">Asiri Medical Hospital</option>
+            <option value="Asiri Central Hospital">Asiri Central Hospital</option>
+            <option value="Ninewells Hospital">Ninewells Hospital</option>
+            <option value="Kings Hospital">Kings Hospital</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="patientNotes">Preferred Day (After 4.00 pm) / Notes</label>
+          <textarea id="patientNotes" rows="2" placeholder="Preferred day after 4.00 pm or any brief clinical details..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-whatsapp" style="width: 100%;">
+          Send Request via WhatsApp (071 668 6020)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261209c"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    (function () {
+      var HOSPITALS = [{"id": 1, "name": "Ninewells Hospital (Pvt) Ltd.", "shortName": "Ninewells", "area": "Colombo 05", "type": "private", "typeLabel": "Private Hospital \u2022 After 4.00 pm", "lat": 6.895130876984325, "lng": 79.88247726109344, "bookingName": "Ninewells Hospital", "desc": "Dedicated women\u2019s & maternity care, antenatal follow-up & gynaecological surgery."}, {"id": 2, "name": "Joseph Fraser Ninewells", "shortName": "Joseph Fraser", "area": "Colombo 05", "type": "private", "typeLabel": "Private Hospital \u2022 After 4.00 pm", "lat": 6.89536353995679, "lng": 79.86530274149482, "bookingName": "Joseph Fraser Memorial Hospital", "desc": "Specialist maternity, obstetric deliveries & women\u2019s gynaecological care."}, {"id": 3, "name": "Durdans Hospital", "shortName": "Durdans", "area": "Colombo 03", "type": "private", "typeLabel": "Private Hospital \u2022 After 4.00 pm", "lat": 6.90212303175658, "lng": 79.85353756692692, "bookingName": "Durdans Hospital, Colombo", "desc": "Private consultations (after 4.00 pm), antenatal care & surgical procedures."}, {"id": 4, "name": "Nawaloka Hospital", "shortName": "Nawaloka", "area": "Colombo 02", "type": "private", "typeLabel": "Private Hospital \u2022 After 4.00 pm", "lat": 6.920391103675888, "lng": 79.85397530963743, "bookingName": "Nawaloka Hospital", "desc": "Private obstetric & gynaecology clinics, imaging & inpatient surgical care."}, {"id": 5, "name": "Asiri Medical Hospital", "shortName": "Asiri Medical", "area": "Colombo 05", "type": "private", "typeLabel": "Private Hospital \u2022 After 4.00 pm", "lat": 6.893292868771163, "lng": 79.87441655245122, "bookingName": "Asiri Medical Hospital", "desc": "Private consultations, diagnostics & laparoscopic surgical care."}, {"id": 6, "name": "Asiri Central Hospital", "shortName": "Asiri Central", "area": "Colombo 10", "type": "private", "typeLabel": "Private Hospital \u2022 After 4.00 pm", "lat": 6.920515763027895, "lng": 79.86582309004346, "bookingName": "Asiri Central Hospital", "desc": "Specialist gynaecology consultations, advanced surgery & emergency support."}, {"id": 7, "name": "Kings Hospital Colombo", "shortName": "Kings Hospital", "area": "Colombo 05", "type": "private", "typeLabel": "Private Hospital \u2022 After 4.00 pm", "lat": 6.89507229515916, "lng": 79.87940009680102, "bookingName": "Kings Hospital", "desc": "Private obstetric & gynaecology consultations and inpatient surgical services."}, {"id": 8, "name": "Castle Street Hospital for Women", "shortName": "Castle Street", "area": "Colombo 08 \u2022 Wards 7 & 8", "type": "govt", "typeLabel": "Ministry of Health \u2022 Government Practice", "lat": 6.910655470841017, "lng": 79.88476619121158, "bookingName": "Any Preferred Colombo Hospital", "desc": "Ministry of Health specialist government practice looking after Wards 7 & 8."}];
+      var filterBtns = document.querySelectorAll('[data-map-filter]');
+      var resetBtn = document.getElementById('resetMapViewBtn');
+      var locatorItems = document.querySelectorAll('#hospitalLocatorList .locator-item');
+      var fallbackPins = document.querySelectorAll('#mapFallbackCanvas .fallback-pin-btn');
+      var fallbackLayer = document.getElementById('mapFallbackCanvas');
+      var fallbackBanner = document.getElementById('fallbackPopupBanner');
+      var currentFilter = 'all';
+      var activeId = null;
+      var map = null;
+      var markersById = {};
+
+      function gmapsHref(h) {
+        return 'https://www.google.com/maps/search/?api=1&query=' + h.lat + ',' + h.lng;
+      }
+
+      function popupHtml(h) {
+        var typeCls = h.type === 'govt' ? 'map-popup-type govt' : 'map-popup-type';
+        return (
+          '<div class="map-popup-card">' +
+            '<span class="' + typeCls + '">' + h.typeLabel + '</span>' +
+            '<h4>' + h.id + '. ' + h.name + '</h4>' +
+            '<p>' + h.area + ' &mdash; ' + h.desc + '</p>' +
+            '<div class="map-popup-actions">' +
+              '<a href="' + gmapsHref(h) + '" target="_blank" rel="noopener noreferrer" class="primary-dir">Google Maps &rarr;</a>' +
+              '<button type="button" data-open-booking data-hospital="' + h.bookingName + '">Book Appointment</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function createPinIcon(h, isActive) {
+        var cls = 'map-pin-badge' + (h.type === 'govt' ? ' is-govt' : '') + (isActive ? ' is-active' : '');
+        return L.divIcon({
+          className: 'custom-map-pin',
+          html: '<div class="' + cls + '">' + h.id + '</div>',
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          popupAnchor: [0, -16]
+        });
+      }
+
+      function updateSelection(id) {
+        activeId = id;
+        locatorItems.forEach(function (el) {
+          el.classList.toggle('active', Number(el.getAttribute('data-loc-id')) === id);
+        });
+        fallbackPins.forEach(function (el) {
+          el.classList.toggle('is-active', Number(el.getAttribute('data-loc-id')) === id);
+        });
+
+        var h = HOSPITALS.find(function (item) { return item.id === id; });
+        if (!h) return;
+
+        if (fallbackBanner) {
+          fallbackBanner.innerHTML = popupHtml(h);
+          fallbackBanner.hidden = false;
+        }
+
+        if (map && window.L) {
+          Object.keys(markersById).forEach(function (key) {
+            var item = HOSPITALS.find(function (x) { return x.id === Number(key); });
+            if (item && markersById[key]) {
+              markersById[key].setIcon(createPinIcon(item, Number(key) === id));
+            }
+          });
+          var targetMarker = markersById[id];
+          if (targetMarker) {
+            map.flyTo([h.lat, h.lng], 15, { duration: 0.45 });
+            targetMarker.openPopup();
+          }
+        }
+      }
+
+      function applyFilter(filter) {
+        currentFilter = filter;
+        filterBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-map-filter') === filter);
+        });
+
+        var visiblePoints = [];
+        locatorItems.forEach(function (el) {
+          var t = el.getAttribute('data-loc-type');
+          el.classList.toggle('hidden-loc', filter !== 'all' && t !== filter);
+        });
+        fallbackPins.forEach(function (el) {
+          var t = el.getAttribute('data-loc-type');
+          el.classList.toggle('hidden-loc', filter !== 'all' && t !== filter);
+        });
+
+        if (map && window.L) {
+          HOSPITALS.forEach(function (h) {
+            var m = markersById[h.id];
+            if (!m) return;
+            var show = filter === 'all' || h.type === filter;
+            if (show) {
+              if (!map.hasLayer(m)) m.addTo(map);
+              visiblePoints.push([h.lat, h.lng]);
+            } else {
+              if (map.hasLayer(m)) map.removeLayer(m);
+            }
+          });
+          if (visiblePoints.length === 1) {
+            map.setView(visiblePoints[0], 15);
+            var single = HOSPITALS.find(function (h) { return h.type === filter; });
+            if (single) updateSelection(single.id);
+          } else if (visiblePoints.length > 1) {
+            map.fitBounds(visiblePoints, { padding: [46, 46] });
+          }
+        }
+      }
+
+      if (typeof window.L !== 'undefined') {
+        try {
+          map = L.map('colomboHospitalMap', { scrollWheelZoom: false }).setView([6.906, 79.870], 13);
+          var tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+          });
+          tiles.once('tileload', function () {
+            if (fallbackLayer) fallbackLayer.classList.add('is-hidden');
+          });
+          tiles.addTo(map);
+
+          var allPts = [];
+          HOSPITALS.forEach(function (h) {
+            var marker = L.marker([h.lat, h.lng], { icon: createPinIcon(h, false) }).addTo(map);
+            marker.bindPopup(popupHtml(h), { maxWidth: 280 });
+            marker.on('click', function () { updateSelection(h.id); });
+            markersById[h.id] = marker;
+            allPts.push([h.lat, h.lng]);
+          });
+          map.fitBounds(allPts, { padding: [46, 46] });
+        } catch (e) {
+          // Interactive fallback vector map remains active
+        }
+      }
+
+      locatorItems.forEach(function (el) {
+        var handlePick = function () {
+          var id = Number(el.getAttribute('data-loc-id'));
+          updateSelection(id);
+        };
+        el.addEventListener('click', handlePick);
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handlePick();
+          }
+        });
+      });
+
+      fallbackPins.forEach(function (el) {
+        el.addEventListener('click', function () {
+          updateSelection(Number(el.getAttribute('data-loc-id')));
+        });
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-map-filter'));
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          activeId = null;
+          locatorItems.forEach(function (el) { el.classList.remove('active'); });
+          fallbackPins.forEach(function (el) { el.classList.remove('is-active'); });
+          if (fallbackBanner) fallbackBanner.hidden = true;
+          applyFilter('all');
+          if (map) map.closePopup();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
