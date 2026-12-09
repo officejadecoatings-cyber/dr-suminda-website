@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261209k" />
+  <link rel="preload" as="image" href="assests/about-banner.webp" fetchpriority="high" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -17,9 +18,12 @@
     <div class="header-inner">
       <a href="index.html" class="brand-link" aria-label="Dr Suminda Premarathna Home">
         <img
-          src="assests/Logo.jpg"
+          src="assests/logo.webp"
           alt="Dr Suminda Premarathna Logo"
           class="brand-logo"
+          width="50"
+          height="46"
+          decoding="async"
         />
         <div class="brand-text">
           <span class="brand-name">Dr Suminda Premarathna</span>
@@ -109,9 +113,14 @@
         <h1>Meet Dr Suminda Premarathna</h1>
         <p class="about-role-subtitle">Obstetrician &amp; Gynaecological Surgeon</p>
         <img
-          src="assests/about-banner.jpg"
+          src="assests/about-banner.webp"
           alt="Modern laparoscopic surgical suite where Dr Suminda Premarathna provides specialist care"
           class="about-banner-img"
+          width="1200"
+          height="675"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
         />
       </div>
     </section>
@@ -223,9 +232,13 @@
 
           <div>
             <img
-              src="assests/Profile%20.jpeg"
+              src="assests/profile.webp"
               alt="Dr Suminda Premarathna — Obstetrician, Gynaecologist and Accredited Laparoscopic Surgeon"
               class="about-lower-portrait"
+              width="800"
+              height="800"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
@@ -238,7 +251,7 @@
       <div class="footer-grid">
         <div class="footer-col">
           <div class="footer-logo-badge">
-            <img src="assests/Logo.jpg" alt="Dr Suminda Premarathna Logo" />
+            <img src="assests/logo.webp" alt="Dr Suminda Premarathna Logo" width="62" height="58" loading="lazy" decoding="async" />
           </div>
           <p class="footer-desc">
             <strong>Dr Suminda Premarathna, MBBS, MD, MRCOG</strong><br />
