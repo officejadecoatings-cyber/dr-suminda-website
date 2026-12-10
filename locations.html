@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Locations & Hospitals | Dr Suminda Premarathna</title>
-  <meta name="description" content="Interactive Colombo hospital map showing Durdans, Nawaloka, Joseph Fraser Ninewells, Asiri Medical, Asiri Central, Ninewells, Kings Hospital, and Castle Street Hospital for Women." />
+  <meta name="description" content="Interactive Colombo hospital map showing Durdans, Nawaloka, Joseph Fraser Ninewells, Asiri Medical, Asiri Central, Ninewells, Kings Hospital, Hemas Hospital - Thalawathugoda, and Castle Street Hospital for Women." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -130,8 +130,8 @@
             </p>
           </div>
           <div class="map-filter-pills" role="group" aria-label="Filter hospital map">
-            <button type="button" class="map-filter-btn active" data-map-filter="all">All Hospitals (8)</button>
-            <button type="button" class="map-filter-btn" data-map-filter="private">Private Hospitals (7)</button>
+            <button type="button" class="map-filter-btn active" data-map-filter="all">All Hospitals (9)</button>
+            <button type="button" class="map-filter-btn" data-map-filter="private">Private Hospitals (8)</button>
             <button type="button" class="map-filter-btn" data-map-filter="govt">Castle Street (1)</button>
             <button type="button" class="map-filter-btn" id="resetMapViewBtn">Reset View</button>
           </div>
@@ -156,36 +156,40 @@
                 <text x="640" y="205" fill="#475569" font-size="11" font-weight="600">Colombo 08</text>
                 <text x="455" y="478" fill="#475569" font-size="11" font-weight="600">Colombo 05</text>
               </svg>
-            <button type="button" class="fallback-pin-btn" data-loc-id="1" data-loc-type="private" style="left:78.84%; top:79.67%;" aria-label="1. Ninewells Hospital (Pvt) Ltd.">
+            <button type="button" class="fallback-pin-btn" data-loc-id="1" data-loc-type="private" style="left:38.64%; top:56.67%;" aria-label="1. Ninewells Hospital (Pvt) Ltd.">
               <span class="fallback-pin-dot">1</span>
               <span class="fallback-pin-tag" style="position:relative; top:14px;">Ninewells</span>
             </button>
-            <button type="button" class="fallback-pin-btn" data-loc-id="2" data-loc-type="private" style="left:40.67%; top:79.09%;" aria-label="2. Joseph Fraser Ninewells">
+            <button type="button" class="fallback-pin-btn" data-loc-id="2" data-loc-type="private" style="left:20.93%; top:56.27%;" aria-label="2. Joseph Fraser Ninewells">
               <span class="fallback-pin-dot">2</span>
               <span class="fallback-pin-tag">Joseph Fraser</span>
             </button>
-            <button type="button" class="fallback-pin-btn" data-loc-id="3" data-loc-type="private" style="left:14.53%; top:62.19%;" aria-label="3. Durdans Hospital">
+            <button type="button" class="fallback-pin-btn" data-loc-id="3" data-loc-type="private" style="left:8.80%; top:44.62%;" aria-label="3. Durdans Hospital">
               <span class="fallback-pin-dot">3</span>
               <span class="fallback-pin-tag">Durdans</span>
             </button>
-            <button type="button" class="fallback-pin-btn" data-loc-id="4" data-loc-type="private" style="left:15.50%; top:16.52%;" aria-label="4. Nawaloka Hospital">
+            <button type="button" class="fallback-pin-btn" data-loc-id="4" data-loc-type="private" style="left:9.25%; top:13.12%;" aria-label="4. Nawaloka Hospital">
               <span class="fallback-pin-dot">4</span>
               <span class="fallback-pin-tag">Nawaloka</span>
             </button>
-            <button type="button" class="fallback-pin-btn" data-loc-id="5" data-loc-type="private" style="left:60.93%; top:84.27%;" aria-label="5. Asiri Medical Hospital">
+            <button type="button" class="fallback-pin-btn" data-loc-id="5" data-loc-type="private" style="left:30.33%; top:59.84%;" aria-label="5. Asiri Medical Hospital">
               <span class="fallback-pin-dot">5</span>
               <span class="fallback-pin-tag">Asiri Medical</span>
             </button>
-            <button type="button" class="fallback-pin-btn" data-loc-id="6" data-loc-type="private" style="left:41.83%; top:16.21%;" aria-label="6. Asiri Central Hospital">
+            <button type="button" class="fallback-pin-btn" data-loc-id="6" data-loc-type="private" style="left:21.47%; top:12.90%;" aria-label="6. Asiri Central Hospital">
               <span class="fallback-pin-dot">6</span>
               <span class="fallback-pin-tag">Asiri Central</span>
             </button>
-            <button type="button" class="fallback-pin-btn" data-loc-id="7" data-loc-type="private" style="left:72.00%; top:79.82%;" aria-label="7. Kings Hospital Colombo">
+            <button type="button" class="fallback-pin-btn" data-loc-id="7" data-loc-type="private" style="left:35.46%; top:56.77%;" aria-label="7. Kings Hospital Colombo">
               <span class="fallback-pin-dot">7</span>
               <span class="fallback-pin-tag" style="position:relative; top:-18px; left:-4px;">Kings Hospital</span>
             </button>
-            <button type="button" class="fallback-pin-btn is-govt" data-loc-id="8" data-loc-type="govt" style="left:83.92%; top:40.86%;" aria-label="8. Castle Street Hospital for Women">
+            <button type="button" class="fallback-pin-btn" data-loc-id="8" data-loc-type="private" style="left:93.00%; top:85.44%;" aria-label="8. Hemas Hospital - Thalawathugoda">
               <span class="fallback-pin-dot">8</span>
+              <span class="fallback-pin-tag">Hemas Thalawathugoda</span>
+            </button>
+            <button type="button" class="fallback-pin-btn is-govt" data-loc-id="9" data-loc-type="govt" style="left:41.00%; top:29.90%;" aria-label="9. Castle Street Hospital for Women">
+              <span class="fallback-pin-dot">9</span>
               <span class="fallback-pin-tag">Castle Street</span>
             </button>
               <div class="fallback-popup-banner" id="fallbackPopupBanner" hidden></div>
@@ -215,7 +219,7 @@
                 <p class="locator-sub">Colombo 05 &bull; Private Hospital</p>
                 <div class="locator-links">
                   <a href="https://www.google.com/maps/search/?api=1&query=6.89536353995679,79.86530274149482" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps &rarr;</a>
-                  <button type="button" class="btn btn-outline-navy" style="padding:4px 10px; font-size:0.75rem;" data-open-booking data-hospital="Joseph Fraser Memorial Hospital" onclick="event.stopPropagation()">Book</button>
+                  <button type="button" class="btn btn-outline-navy" style="padding:4px 10px; font-size:0.75rem;" data-open-booking data-hospital="Joseph Fraser Ninewells" onclick="event.stopPropagation()">Book</button>
                 </div>
               </div>
             </div>
@@ -274,8 +278,19 @@
                 </div>
               </div>
             </div>
-            <div class="locator-item" role="button" tabindex="0" data-loc-id="8" data-loc-type="govt" aria-label="Show Castle Street Hospital for Women on map">
-              <span class="locator-pin govt">8</span>
+            <div class="locator-item" role="button" tabindex="0" data-loc-id="8" data-loc-type="private" aria-label="Show Hemas Hospital - Thalawathugoda on map">
+              <span class="locator-pin">8</span>
+              <div class="locator-meta">
+                <h3>Hemas Hospital - Thalawathugoda</h3>
+                <p class="locator-sub">Thalawathugoda &bull; Private Hospital</p>
+                <div class="locator-links">
+                  <a href="https://www.google.com/maps/search/?api=1&query=6.878447621884121,79.93520684132683" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps &rarr;</a>
+                  <button type="button" class="btn btn-outline-navy" style="padding:4px 10px; font-size:0.75rem;" data-open-booking data-hospital="Hemas Hospital - Thalawathugoda" onclick="event.stopPropagation()">Book</button>
+                </div>
+              </div>
+            </div>
+            <div class="locator-item" role="button" tabindex="0" data-loc-id="9" data-loc-type="govt" aria-label="Show Castle Street Hospital for Women on map">
+              <span class="locator-pin govt">9</span>
               <div class="locator-meta">
                 <h3>Castle Street Hospital for Women</h3>
                 <p class="locator-sub">Colombo 08 • Wards 7 & 8 &bull; Ministry of Health • Government Practice</p>
@@ -294,7 +309,7 @@
       <div class="container">
         <h2 class="section-heading">Private Practice Hospitals in Colombo</h2>
         <p style="margin-bottom:22px;">
-          Appointments, emergency consultations, and surgical admissions at all seven private hospitals below are coordinated smoothly by <strong>Ms Harshi Francis on 071 668 6020</strong> (WhatsApp or call).
+          Appointments, emergency consultations, and surgical admissions at all eight private hospitals below are coordinated smoothly by <strong>Ms Harshi Francis on 071 668 6020</strong> (WhatsApp or call).
         </p>
         <div class="hospital-grid">
           <div class="hospital-card">
@@ -325,14 +340,14 @@
           </div>
           <div class="hospital-card">
             <div>
-              <h3>Joseph Fraser Memorial Hospital</h3>
+              <h3>Joseph Fraser Ninewells</h3>
               <p style="font-weight:600; color:var(--color-purple-mid); margin-bottom:6px;">Colombo 05</p>
               <p>Specialist maternity, obstetric deliveries &amp; women’s gynaecological care.</p>
             </div>
             <div class="hospital-card-actions">
               <a href="https://www.google.com/maps/search/?api=1&query=6.89536353995679,79.86530274149482" target="_blank" rel="noopener noreferrer" class="gmaps-inline-link">Open in Google Maps &rarr;</a>
-              <button type="button" class="btn btn-outline-navy" data-open-booking data-hospital="Joseph Fraser Memorial Hospital" style="width:100%; font-size:0.84rem;">
-                Book at Joseph Fraser Memorial Hospital
+              <button type="button" class="btn btn-outline-navy" data-open-booking data-hospital="Joseph Fraser Ninewells" style="width:100%; font-size:0.84rem;">
+                Book at Joseph Fraser Ninewells
               </button>
             </div>
           </div>
@@ -385,6 +400,19 @@
               <a href="https://www.google.com/maps/search/?api=1&query=6.89507229515916,79.87940009680102" target="_blank" rel="noopener noreferrer" class="gmaps-inline-link">Open in Google Maps &rarr;</a>
               <button type="button" class="btn btn-outline-navy" data-open-booking data-hospital="Kings Hospital" style="width:100%; font-size:0.84rem;">
                 Book at Kings Hospital
+              </button>
+            </div>
+          </div>
+          <div class="hospital-card">
+            <div>
+              <h3>Hemas Hospital - Thalawathugoda</h3>
+              <p style="font-weight:600; color:var(--color-purple-mid); margin-bottom:6px;">Thalawathugoda</p>
+              <p>Private obstetric &amp; gynaecology consultations, antenatal care &amp; surgical procedures.</p>
+            </div>
+            <div class="hospital-card-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=6.878447621884121,79.93520684132683" target="_blank" rel="noopener noreferrer" class="gmaps-inline-link">Open in Google Maps &rarr;</a>
+              <button type="button" class="btn btn-outline-navy" data-open-booking data-hospital="Hemas Hospital - Thalawathugoda" style="width:100%; font-size:0.84rem;">
+                Book at Hemas Hospital - Thalawathugoda
               </button>
             </div>
           </div>
@@ -447,7 +475,7 @@
             </li>
             <li>
               <span class="hours-label">Private Hospitals</span>
-              <span class="hours-value">Durdans, Nawaloka, Joseph Fraser, Asiri Medical, Asiri Central, Ninewells, Kings</span>
+              <span class="hours-value">Durdans, Nawaloka, Joseph Fraser Ninewells, Asiri Medical, Asiri Central, Ninewells, Kings, Hemas Hospital - Thalawathugoda</span>
             </li>
           </ul>
         </div>
@@ -544,11 +572,12 @@
             <option value="Any Preferred Colombo Hospital">Any Preferred Colombo Hospital</option>
             <option value="Durdans Hospital, Colombo">Durdans Hospital, Colombo</option>
             <option value="Nawaloka Hospital">Nawaloka Hospital</option>
-            <option value="Joseph Fraser Memorial Hospital">Joseph Fraser Memorial Hospital</option>
+            <option value="Joseph Fraser Ninewells">Joseph Fraser Ninewells</option>
             <option value="Asiri Medical Hospital">Asiri Medical Hospital</option>
             <option value="Asiri Central Hospital">Asiri Central Hospital</option>
             <option value="Ninewells Hospital">Ninewells Hospital</option>
             <option value="Kings Hospital">Kings Hospital</option>
+            <option value="Hemas Hospital - Thalawathugoda">Hemas Hospital - Thalawathugoda</option>
           </select>
         </div>
 
@@ -568,7 +597,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     (function () {
-      var HOSPITALS = [{"id": 1, "name": "Ninewells Hospital (Pvt) Ltd.", "shortName": "Ninewells", "area": "Colombo 05", "type": "private", "typeLabel": "Private Hospital", "lat": 6.895130876984325, "lng": 79.88247726109344, "bookingName": "Ninewells Hospital", "desc": "Dedicated women\u2019s & maternity care, antenatal follow-up & gynaecological surgery."}, {"id": 2, "name": "Joseph Fraser Ninewells", "shortName": "Joseph Fraser", "area": "Colombo 05", "type": "private", "typeLabel": "Private Hospital", "lat": 6.89536353995679, "lng": 79.86530274149482, "bookingName": "Joseph Fraser Memorial Hospital", "desc": "Specialist maternity, obstetric deliveries & women\u2019s gynaecological care."}, {"id": 3, "name": "Durdans Hospital", "shortName": "Durdans", "area": "Colombo 03", "type": "private", "typeLabel": "Private Hospital", "lat": 6.90212303175658, "lng": 79.85353756692692, "bookingName": "Durdans Hospital, Colombo", "desc": "Private consultations, antenatal care & surgical procedures."}, {"id": 4, "name": "Nawaloka Hospital", "shortName": "Nawaloka", "area": "Colombo 02", "type": "private", "typeLabel": "Private Hospital", "lat": 6.920391103675888, "lng": 79.85397530963743, "bookingName": "Nawaloka Hospital", "desc": "Private obstetric & gynaecology clinics, imaging & inpatient surgical care."}, {"id": 5, "name": "Asiri Medical Hospital", "shortName": "Asiri Medical", "area": "Colombo 05", "type": "private", "typeLabel": "Private Hospital", "lat": 6.893292868771163, "lng": 79.87441655245122, "bookingName": "Asiri Medical Hospital", "desc": "Private consultations, diagnostics & laparoscopic surgical care."}, {"id": 6, "name": "Asiri Central Hospital", "shortName": "Asiri Central", "area": "Colombo 10", "type": "private", "typeLabel": "Private Hospital", "lat": 6.920515763027895, "lng": 79.86582309004346, "bookingName": "Asiri Central Hospital", "desc": "Specialist gynaecology consultations, advanced surgery & emergency support."}, {"id": 7, "name": "Kings Hospital Colombo", "shortName": "Kings Hospital", "area": "Colombo 05", "type": "private", "typeLabel": "Private Hospital", "lat": 6.89507229515916, "lng": 79.87940009680102, "bookingName": "Kings Hospital", "desc": "Private obstetric & gynaecology consultations and inpatient surgical services."}, {"id": 8, "name": "Castle Street Hospital for Women", "shortName": "Castle Street", "area": "Colombo 08 \u2022 Wards 7 & 8", "type": "govt", "typeLabel": "Ministry of Health \u2022 Government Practice", "lat": 6.910655470841017, "lng": 79.88476619121158, "bookingName": "Any Preferred Colombo Hospital", "desc": "Ministry of Health specialist government practice looking after Wards 7 & 8."}];
+      var HOSPITALS = [{"id": 1, "name": "Ninewells Hospital (Pvt) Ltd.", "shortName": "Ninewells", "area": "Colombo 05", "type": "private", "typeLabel": "Private Hospital", "lat": 6.895130876984325, "lng": 79.88247726109344, "bookingName": "Ninewells Hospital", "desc": "Dedicated women\u2019s & maternity care, antenatal follow-up & gynaecological surgery."}, {"id": 2, "name": "Joseph Fraser Ninewells", "shortName": "Joseph Fraser", "area": "Colombo 05", "type": "private", "typeLabel": "Private Hospital", "lat": 6.89536353995679, "lng": 79.86530274149482, "bookingName": "Joseph Fraser Ninewells", "desc": "Specialist maternity, obstetric deliveries & women\u2019s gynaecological care."}, {"id": 3, "name": "Durdans Hospital", "shortName": "Durdans", "area": "Colombo 03", "type": "private", "typeLabel": "Private Hospital", "lat": 6.90212303175658, "lng": 79.85353756692692, "bookingName": "Durdans Hospital, Colombo", "desc": "Private consultations, antenatal care & surgical procedures."}, {"id": 4, "name": "Nawaloka Hospital", "shortName": "Nawaloka", "area": "Colombo 02", "type": "private", "typeLabel": "Private Hospital", "lat": 6.920391103675888, "lng": 79.85397530963743, "bookingName": "Nawaloka Hospital", "desc": "Private obstetric & gynaecology clinics, imaging & inpatient surgical care."}, {"id": 5, "name": "Asiri Medical Hospital", "shortName": "Asiri Medical", "area": "Colombo 05", "type": "private", "typeLabel": "Private Hospital", "lat": 6.893292868771163, "lng": 79.87441655245122, "bookingName": "Asiri Medical Hospital", "desc": "Private consultations, diagnostics & laparoscopic surgical care."}, {"id": 6, "name": "Asiri Central Hospital", "shortName": "Asiri Central", "area": "Colombo 10", "type": "private", "typeLabel": "Private Hospital", "lat": 6.920515763027895, "lng": 79.86582309004346, "bookingName": "Asiri Central Hospital", "desc": "Specialist gynaecology consultations, advanced surgery & emergency support."}, {"id": 7, "name": "Kings Hospital Colombo", "shortName": "Kings Hospital", "area": "Colombo 05", "type": "private", "typeLabel": "Private Hospital", "lat": 6.89507229515916, "lng": 79.87940009680102, "bookingName": "Kings Hospital", "desc": "Private obstetric & gynaecology consultations and inpatient surgical services."}, {"id": 8, "name": "Hemas Hospital - Thalawathugoda", "shortName": "Hemas Thalawathugoda", "area": "Thalawathugoda", "type": "private", "typeLabel": "Private Hospital", "lat": 6.878447621884121, "lng": 79.93520684132683, "bookingName": "Hemas Hospital - Thalawathugoda", "desc": "Private obstetric & gynaecology consultations, antenatal care & surgical procedures."}, {"id": 9, "name": "Castle Street Hospital for Women", "shortName": "Castle Street", "area": "Colombo 08 \u2022 Wards 7 & 8", "type": "govt", "typeLabel": "Ministry of Health \u2022 Government Practice", "lat": 6.910655470841017, "lng": 79.88476619121158, "bookingName": "Any Preferred Colombo Hospital", "desc": "Ministry of Health specialist government practice looking after Wards 7 & 8."}];
       var filterBtns = document.querySelectorAll('[data-map-filter]');
       var resetBtn = document.getElementById('resetMapViewBtn');
       var locatorItems = document.querySelectorAll('#hospitalLocatorList .locator-item');
