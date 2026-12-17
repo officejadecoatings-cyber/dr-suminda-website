@@ -196,7 +196,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const prevBtn = document.getElementById('videoPrevBtn');
     const nextBtn = document.getElementById('videoNextBtn');
     const dotsWrap = document.getElementById('videoDots');
-    const statusNote = document.getElementById('videoSyncStatus');
     const videoModal = document.getElementById('videoPlayerModal');
     const videoFrame = document.getElementById('videoPlayerIframe');
     const videoModalTitle = document.getElementById('videoModalTitle');
@@ -391,7 +390,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (nextIds && nextIds !== currentIds) {
           renderCards(incoming);
         }
-        if (statusNote) statusNote.textContent = 'Synced live with YouTube';
       };
 
       fetch('videos.json', { cache: 'no-store' })
