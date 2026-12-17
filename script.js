@@ -188,4 +188,241 @@ document.addEventListener('DOMContentLoaded', () => {
       sendToWhatsApp(lines);
     });
   });
+
+  // 6. Auto-Synced YouTube Video Carousel & Click-to-Play Theater Modal (about.html)
+  const videoTrack = document.getElementById('videoCarouselTrack');
+  if (videoTrack) {
+    const CHANNEL_ID = 'UCCKds-xekAXkRuDcV70aTJA';
+    const prevBtn = document.getElementById('videoPrevBtn');
+    const nextBtn = document.getElementById('videoNextBtn');
+    const dotsWrap = document.getElementById('videoDots');
+    const statusNote = document.getElementById('videoSyncStatus');
+    const videoModal = document.getElementById('videoPlayerModal');
+    const videoFrame = document.getElementById('videoPlayerIframe');
+    const videoModalTitle = document.getElementById('videoModalTitle');
+    const videoExternalLink = document.getElementById('videoExternalLink');
+    const videoModalClose = document.getElementById('videoModalClose');
+
+    let currentIndex = 0;
+    let videosList = [];
+    let touchStartX = 0;
+
+    function parseInitialVideos() {
+      return Array.from(videoTrack.querySelectorAll('.video-card')).map((card) => ({
+        id: card.getAttribute('data-video-id') || '',
+        title: card.getAttribute('data-video-title') || '',
+        published: card.getAttribute('data-video-date') || '',
+        thumb: card.querySelector('img')?.getAttribute('src') || '',
+      })).filter((v) => v.id);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return 'YouTube Talk';
+      const parsed = new Date(isoDate);
+      if (Number.isNaN(parsed.getTime())) return isoDate;
+      return parsed.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function perViewCount() {
+      if (window.innerWidth <= 640) return 1;
+      if (window.innerWidth <= 980) return 2;
+      return 3;
+    }
+
+    function maxStartIndex() {
+      return Math.max(0, videosList.length - perViewCount());
+    }
+
+    function renderDots() {
+      if (!dotsWrap) return;
+      const pages = Math.max(1, maxStartIndex() + 1);
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < pages; i += 1) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'video-dot' + (i === currentIndex ? ' active' : '');
+        dot.setAttribute('aria-label', `Show video group ${i + 1}`);
+        dot.addEventListener('click', () => {
+          currentIndex = i;
+          updateCarouselPosition();
+        });
+        dotsWrap.appendChild(dot);
+      }
+    }
+
+    function updateCarouselPosition() {
+      const cards = videoTrack.querySelectorAll('.video-card');
+      const maxIdx = maxStartIndex();
+      if (currentIndex > maxIdx) currentIndex = maxIdx;
+      if (currentIndex < 0) currentIndex = 0;
+
+      if (cards.length > 0) {
+        const cardWidth = cards[0].getBoundingClientRect().width;
+        const style = window.getComputedStyle(videoTrack);
+        const gap = parseFloat(style.columnGap || style.gap || '22') || 22;
+        const offset = currentIndex * (cardWidth + gap);
+        videoTrack.style.transform = `translate3d(-${offset}px, 0, 0)`;
+      }
+
+      if (prevBtn) prevBtn.disabled = currentIndex <= 0;
+      if (nextBtn) nextBtn.disabled = currentIndex >= maxIdx;
+
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll('.video-dot').forEach((d, idx) => {
+          d.classList.toggle('active', idx === currentIndex);
+        });
+      }
+    }
+
+    function renderCards(items) {
+      videosList = items.slice(0, 12);
+      videoTrack.innerHTML = videosList
+        .map((v) => {
+          const thumb = v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+          const dateLabel = formatDisplayDate(v.published);
+          const safeTitle = escapeHtml(v.title);
+          return `
+            <button type="button" class="video-card" data-video-id="${escapeHtml(v.id)}" data-video-title="${safeTitle}" data-video-date="${escapeHtml(v.published || '')}" aria-label="Play video: ${safeTitle}">
+              <div class="video-thumb-wrap">
+                <img src="${escapeHtml(thumb)}" alt="${safeTitle}" width="480" height="360" loading="lazy" decoding="async" />
+                <div class="video-thumb-scrim" aria-hidden="true"></div>
+                <span class="video-play-btn" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg>
+                </span>
+              </div>
+              <div class="video-card-body">
+                <span class="video-date-pill">${escapeHtml(dateLabel)}</span>
+                <h3 class="video-card-title">${safeTitle}</h3>
+                <span class="video-card-cta">Watch Video &rarr;</span>
+              </div>
+            </button>`;
+        })
+        .join('');
+      currentIndex = 0;
+      renderDots();
+      updateCarouselPosition();
+    }
+
+    function openVideoModal(id, title) {
+      if (!videoModal || !videoFrame || !id) return;
+      videoFrame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      if (videoModalTitle) videoModalTitle.textContent = title || 'Health Education Talk';
+      if (videoExternalLink) videoExternalLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+      videoModal.classList.add('open');
+      videoModal.setAttribute('aria-hidden', 'false');
+      videoModalClose?.focus();
+    }
+
+    function closeVideoModal() {
+      if (!videoModal) return;
+      videoModal.classList.remove('open');
+      videoModal.setAttribute('aria-hidden', 'true');
+      if (videoFrame) videoFrame.src = '';
+    }
+
+    videoTrack.addEventListener('click', (e) => {
+      const card = e.target.closest('.video-card');
+      if (!card) return;
+      openVideoModal(card.getAttribute('data-video-id'), card.getAttribute('data-video-title'));
+    });
+
+    videoModalClose?.addEventListener('click', closeVideoModal);
+    videoModal?.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && videoModal?.classList.contains('open')) {
+        closeVideoModal();
+      }
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        updateCarouselPosition();
+      }
+    });
+    nextBtn?.addEventListener('click', () => {
+      if (currentIndex < maxStartIndex()) {
+        currentIndex += 1;
+        updateCarouselPosition();
+      }
+    });
+
+    videoTrack.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    videoTrack.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 42) {
+        if (diff > 0 && currentIndex < maxStartIndex()) {
+          currentIndex += 1;
+          updateCarouselPosition();
+        } else if (diff < 0 && currentIndex > 0) {
+          currentIndex -= 1;
+          updateCarouselPosition();
+        }
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      renderDots();
+      updateCarouselPosition();
+    });
+
+    videosList = parseInitialVideos();
+    renderDots();
+    updateCarouselPosition();
+
+    // Auto-sync live with YouTube RSS via same-origin videos.json + rss2json fallback
+    if (window.location.protocol.startsWith('http')) {
+      const applyFeedIfNewer = (incoming) => {
+        if (!Array.isArray(incoming) || incoming.length === 0) return;
+        const currentIds = videosList.map((v) => v.id).join(',');
+        const nextIds = incoming.slice(0, 12).map((v) => v.id).join(',');
+        if (nextIds && nextIds !== currentIds) {
+          renderCards(incoming);
+        }
+        if (statusNote) statusNote.textContent = 'Synced live with YouTube';
+      };
+
+      fetch('videos.json', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && Array.isArray(data.videos)) applyFeedIfNewer(data.videos);
+        })
+        .catch(() => {});
+
+      const rssFeed = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+      fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssFeed)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (!data || data.status !== 'ok' || !Array.isArray(data.items)) return;
+          const liveItems = data.items
+            .map((item) => {
+              const link = item.link || '';
+              const m = link.match(/[?&]v=([^&]+)/) || link.match(/youtu\.be\/([^?]+)/);
+              const id = m ? m[1] : '';
+              if (!id) return null;
+              return {
+                id,
+                title: item.title || '',
+                published: (item.pubDate || '').slice(0, 10),
+                thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+              };
+            })
+            .filter(Boolean);
+          applyFeedIfNewer(liveItems);
+        })
+        .catch(() => {});
+    }
+  }
 });
