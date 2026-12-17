@@ -385,10 +385,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.location.protocol.startsWith('http')) {
       const applyFeedIfNewer = (incoming) => {
         if (!Array.isArray(incoming) || incoming.length === 0) return;
+        const merged = [];
+        const seen = new Set();
+        incoming.concat(videosList).forEach((v) => {
+          if (v && v.id && !seen.has(v.id)) {
+            seen.add(v.id);
+            merged.push(v);
+          }
+        });
+        const nextList = merged.slice(0, 12);
         const currentIds = videosList.map((v) => v.id).join(',');
-        const nextIds = incoming.slice(0, 12).map((v) => v.id).join(',');
+        const nextIds = nextList.map((v) => v.id).join(',');
         if (nextIds && nextIds !== currentIds) {
-          renderCards(incoming);
+          renderCards(nextList);
         }
       };
 
@@ -406,9 +415,14 @@ document.addEventListener('DOMContentLoaded', () => {
           if (!data || data.status !== 'ok' || !Array.isArray(data.items)) return;
           const liveItems = data.items
             .map((item) => {
+              const guid = item.guid || '';
               const link = item.link || '';
-              const m = link.match(/[?&]v=([^&]+)/) || link.match(/youtu\.be\/([^?]+)/);
-              const id = m ? m[1] : '';
+              const gm = guid.match(/yt:video:([a-zA-Z0-9_-]+)/);
+              const lm =
+                link.match(/[?&]v=([^&#]+)/) ||
+                link.match(/\/shorts\/([^/?#]+)/) ||
+                link.match(/youtu\.be\/([^/?#]+)/);
+              const id = (gm && gm[1]) || (lm && lm[1]) || '';
               if (!id) return null;
               return {
                 id,
