@@ -3,6 +3,13 @@
   "channelUrl": "https://www.youtube.com/@dr.sumindapremaratne",
   "videos": [
     {
+      "id": "1-bAgTmtTEg",
+      "title": "දරුඵල ප්‍රමාදයි ද?",
+      "published": "2026-12-24",
+      "url": "https://www.youtube.com/watch?v=1-bAgTmtTEg",
+      "thumb": "https://i.ytimg.com/vi/1-bAgTmtTEg/hqdefault.jpg"
+    },
+    {
       "id": "vPN71qzQT54",
       "title": "මදසරුභාවය (Subfertility) යනු කුමක් ද?",
       "published": "2026-12-21",
@@ -78,13 +85,6 @@
       "published": "2026-10-30",
       "url": "https://www.youtube.com/watch?v=VNwC8UcLRK4",
       "thumb": "https://i.ytimg.com/vi/VNwC8UcLRK4/hqdefault.jpg"
-    },
-    {
-      "id": "Na5N4FoKXg8",
-      "title": "ගර්භණී සමයේ දී ඔබේ ශාරීරික සහ මානසික සුවය",
-      "published": "2026-10-27",
-      "url": "https://www.youtube.com/watch?v=Na5N4FoKXg8",
-      "thumb": "https://i.ytimg.com/vi/Na5N4FoKXg8/hqdefault.jpg"
     }
   ]
 }
