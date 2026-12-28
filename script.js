@@ -4,6 +4,41 @@
 document.addEventListener('DOMContentLoaded', () => {
   const WHATSAPP_NUMBER = '94716686020';
 
+  function trackEvent(eventName, params = {}) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, {
+        page_path: window.location.pathname,
+        ...params,
+      });
+    }
+  }
+
+  // Track direct WhatsApp, phone call, and social clicks for GA4
+  document.addEventListener('click', (e) => {
+    const waLink = e.target.closest('a[href*="wa.me/"]');
+    if (waLink) {
+      trackEvent('whatsapp_click', {
+        link_text: waLink.textContent.trim().slice(0, 80) || waLink.getAttribute('aria-label') || 'WhatsApp',
+      });
+      return;
+    }
+
+    const telLink = e.target.closest('a[href^="tel:"]');
+    if (telLink) {
+      trackEvent('phone_call_click', {
+        phone_number: telLink.getAttribute('href').replace('tel:', ''),
+      });
+      return;
+    }
+
+    const socialLink = e.target.closest('.footer-social-link');
+    if (socialLink) {
+      trackEvent('social_link_click', {
+        platform: socialLink.getAttribute('aria-label') || socialLink.href,
+      });
+    }
+  });
+
   // 1. Mobile Navigation Drawer Toggle
   const mobileToggle = document.getElementById('mobileToggle');
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -105,6 +140,10 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.getElementById('patientName')?.focus();
+    trackEvent('booking_modal_open', {
+      service: preselectedService || 'general',
+      hospital: preselectedHospital || 'any',
+    });
   }
 
   function closeModal() {
@@ -160,6 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ];
       if (notes) lines.push(`*Preferred Day / Notes:* ${notes}`);
 
+      trackEvent('booking_form_submit', { service, hospital });
       sendToWhatsApp(lines);
       closeModal();
     });
@@ -185,6 +225,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (hospital) lines.push(`*Preferred Hospital:* ${hospital}`);
       lines.push(`*Subject:* ${subject}`, `*Message:* ${message}`);
 
+      trackEvent('whatsapp_enquiry_submit', {
+        subject,
+        hospital: hospital || 'unspecified',
+      });
       sendToWhatsApp(lines);
     });
   });
