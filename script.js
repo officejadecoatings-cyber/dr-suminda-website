@@ -1,6 +1,14 @@
 // Interactive functionality for Dr Suminda Premarathna Multi-Page Website
 // WhatsApp-only appointment & inquiry coordination via Ms. Harshi Francis (071 668 6020)
 
+if (window.location.protocol.startsWith('http') && window.location.pathname.endsWith('.html')) {
+  const cleanPath =
+    window.location.pathname === '/index.html'
+      ? '/'
+      : window.location.pathname.slice(0, -5);
+  window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const WHATSAPP_NUMBER = '94716686020';
 
